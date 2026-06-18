@@ -8,12 +8,28 @@ A standalone set of short exercises copied from `example.md`. Each item has a **
 
 ## 🏋️ Exercise 1 — `INSERT INTO`
 
-**Task:** Only the NCR customers from `Day05_new_customers.csv` qualify for an early-access promo. Write an `INSERT` that adds **just the NCR new customers** into a fresh `promo_signups` table.
+**Task:** Only the NCR customers from `Day05_new_customers.csv` qualify for an early-access promo.
+
+**Step 1 — Create the table first.** The `promo_signups` table does **not** exist yet, so you must create it before you can insert anything. Define it with these columns (figure out the `CREATE TABLE` statement yourself):
+
+| column | suggested data type | hint |
+|---|---|---|
+| `first_name` | `TEXT` | short text |
+| `last_name` | `TEXT` | short text |
+| `email` | `TEXT` | short text |
+| `city` | `TEXT` | short text |
+| `region` | `TEXT` | short text |
+| `signup_date` | `TEXT` (or `DATE`) | stored as `'YYYY-MM-DD'` |
+| `total_orders` | `INTEGER` | whole number |
+| `total_spent` | `REAL` (or `NUMERIC`) | money / decimal value |
+
+**Step 2 — Insert the NCR customers.** Write an `INSERT` that adds **just the NCR new customers** into the `promo_signups` table you just created.
 
 <details>
 <summary><strong>Best-Practice Solution</strong></summary>
 
 ```sql
+-- (Create the promo_signups table first using the columns/types above, then:)
 INSERT INTO promo_signups (first_name, last_name, email, city, region, signup_date, total_orders, total_spent)
 VALUES
 ('Lily',  'Chua', 'lily.chua@email.com', 'Manila',      'NCR', '2025-01-05', 2, 5600),
